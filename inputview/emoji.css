@@ -88,12 +88,12 @@
     margin: 0 8px 10px 8px;
   }
   .inputview-emoji.inputview-element-highlight {
-    background-color: #cccccc;
+    background-color: #dfe1e5;
   }
   .inputview-emoji-tabbar {
     border-bottom-width:2px;
     border-bottom-style:solid;
-    border-bottom-color: #cccccc;
+    border-bottom-color: #dadce0;
   }
   .inputview-emoji-tabbar-key.inputview-emoji-tabbar-key-highlight {
     border-bottom-width:5px;
@@ -147,7 +147,7 @@
   }
   #tabBar {
     border-bottom: 1px solid rgba(255, 255, 255, .6);
-    background-color: #e4e7e9;
+    background-color: #f1f3f4;
   }
   #emojiSpaceRow,
   #rowsAndSideKeys {
