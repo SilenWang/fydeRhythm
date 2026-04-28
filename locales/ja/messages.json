@@ -1,12 +1,12 @@
 {
     "extension_name": {
-        "message": "真文韻入力法"
+        "message": "真文韻入力法（改）"
     },
     "description": {
         "message": "ChromeOS および FydeOS 向けの入力法、RIME に基づき、FydeOS チームによって開発されました。"
     },
     "input_method_name": {
-        "message": "真文韻入力法"
+        "message": "真文韻入力法（改）"
     },
     "setting_page": {
         "message": "真文韻設定"

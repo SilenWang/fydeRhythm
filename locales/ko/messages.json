@@ -1,12 +1,12 @@
 {
     "extension_name": {
-        "message": "진문운 입력법"
+        "message": "진문운 입력법 (개정)"
     },
     "description": {
         "message": "ChromeOS 및 FydeOS 용 입력 방식으로, RIME 를 기반으로 FydeOS 팀에서 개발하였습니다."
     },
     "input_method_name": {
-        "message": "진문운 입력법"
+        "message": "진문운 입력법 (개정)"
     },
     "setting_page": {
         "message": "진문운 설정"
