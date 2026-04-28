@@ -1,12 +1,12 @@
 {
     "extension_name": {
-        "message": "ZhenWenYun IME (Modified)"
+        "message": "FydeRhythm IME (Modified)"
     },
     "description": {
         "message": "Input Method Editor(IME) for ChromeOS and FydeOS, powered by RIME engine, developed by FydeOS team."
     },
     "input_method_name": {
-        "message": "ZhenWenYun IME (Modified)"
+        "message": "FydeRhythm IME (Modified)"
     },
     "setting_page": {
         "message": "FydeRhythm Settings"
