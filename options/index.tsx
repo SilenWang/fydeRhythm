@@ -34,7 +34,7 @@ import Animation from "./utils/animation";
 import { sendToBackground } from "@plasmohq/messaging";
 import FileEditorButton from "./fileEditor";
 import RimeLogDisplay from "./rimeLogDisplay";
-import { $$, getFs, type ImeSettings, kDefaultSettings } from "~utils";
+import { $$, getFs, type ImeSettings, kDefaultSettings, kAvailableSkins, kSkinNames } from "~utils";
 import Link from "@mui/material/Link";
 import { CompressTwoTone, Settings, Visibility } from "@mui/icons-material";
 import { Input } from "@mui/material";
@@ -192,6 +192,9 @@ function OptionsPage() {
 
     async function loadRime() {
         await chrome.storage.sync.set({ settings: imeSettings });
+        if (imeSettings.skin) {
+            await chrome.storage.local.set({ skin: imeSettings.skin });
+        }
         if (!engineStatus.loading) {
             setSettingsDirty(SettingsDirtyStatus.Reloading);
             await sendToBackground({
@@ -781,6 +784,41 @@ function OptionsPage() {
                                 />
                             </RadioGroup>
                         </FormGroup>
+                    </FormControl>
+
+                    <FormControl className={styles.formControl}>
+                        <div className={styles.formLabel}>皮肤选择</div>
+                        <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+                            {kAvailableSkins.map(skin => (
+                                <div
+                                    key={skin}
+                                    onClick={() => changeSettings({ skin })}
+                                    style={{
+                                        cursor: 'pointer',
+                                        border: (imeSettings.skin ?? 'default') === skin ? '2px solid rgba(228, 0, 70, 1)' : '2px solid transparent',
+                                        borderRadius: '8px',
+                                        padding: '4px',
+                                        width: '100px',
+                                        textAlign: 'center',
+                                        background: skin === 'default' ? '#f5f5f5' : 
+                                                   skin === 'dark' ? '#2d2d2d' :
+                                                   skin === 'pink' ? '#ffe4e6' : '#dbeafe',
+                                        color: skin === 'dark' ? '#fff' : '#333',
+                                    }}
+                                >
+                                    <div style={{ 
+                                        height: '50px', 
+                                        background: skin === 'default' ? '#ffffff' : 
+                                                    skin === 'dark' ? '#3c3e42' :
+                                                    skin === 'pink' ? '#ffffff' : '#ffffff',
+                                        borderRadius: '4px',
+                                        marginBottom: '4px',
+                                        boxShadow: '0 1px 2px rgba(0,0,0,0.1)'
+                                    }}></div>
+                                    <div style={{ fontSize: '12px' }}>{kSkinNames[skin]}</div>
+                                </div>
+                            ))}
+                        </div>
                     </FormControl>
                 </div>
             </div>

@@ -1,0 +1,36 @@
+.inputview-container {
+  background-color: #ffe4e6;
+}
+.inputview-sk {
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(228, 0, 70, 0.2);
+}
+#expandedCandidateView .inputview-sk {
+  background: transparent;
+}
+.inputview-ch {
+  color: #be185d;
+}
+.inputview-candidate.inputview-candidate-default,
+.inputview-candidate.inputview-candidate-autocorrect {
+  color: #831843;
+}
+.inputview-candidate {
+  color: #9d174d;
+}
+.inputview-altdata-key {
+  color: #be185d;
+}
+.inputview-menu-list-name,
+.inputview-menu-list-indicator-name {
+  color: #be185d;
+}
+.inputview-menu-footer {
+  background: rgba(228, 0, 70, 0.08);
+}
+.inputview-character {
+  color: rgba(228, 0, 70, 0.6);
+}
+.inputview-special-key-name {
+  color: #db2777;
+}

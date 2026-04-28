@@ -45,8 +45,18 @@ export interface ImeSettings {
     pageSize: number;
     algebraList: string[];
     horizontal?: boolean;
+    skin?: string;
 }
 
-export const kDefaultSettings: ImeSettings = { schema: "aurora_pinyin", pageSize: 5, algebraList: [], horizontal: false };
+export const kDefaultSettings: ImeSettings = { schema: "aurora_pinyin", pageSize: 5, algebraList: [], horizontal: false, skin: "default" };
+
+export const kAvailableSkins = ["default", "dark", "pink", "blue"];
+
+export const kSkinNames: { [key: string]: string } = {
+    "default": "默认",
+    "dark": "深色",
+    "pink": "粉色",
+    "blue": "蓝色"
+};
 
 export const $$ = chrome.i18n.getMessage;

@@ -456,4 +456,15 @@ window.initializeVirtualKeyboard = function(keyset, languageCode, passwordLayout
     console.log("Got message from background: ", msg);
     controller.adapter_.onMessage_(msg, null, null);
   });
+
+  function loadSkin() {
+    chrome.storage.local.get(['skin'], function(result) {
+      var skin = result.skin || 'default';
+      var skinLink = document.getElementById('skin-link');
+      if (skinLink) {
+        skinLink.href = 'skins/skin-' + skin + '.css';
+      }
+    });
+  }
+  loadSkin();
 };

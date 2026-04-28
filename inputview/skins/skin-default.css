@@ -1,0 +1,59 @@
+.inputview-container {
+  background-color: #dadce0;
+}
+@media (prefers-color-scheme: dark) {
+  .inputview-container {
+    background: #292a2b;
+  }
+}
+.inputview-sk {
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+@media (prefers-color-scheme: dark) {
+  .inputview-sk {
+    background: #3c3e42;
+  }
+}
+#expandedCandidateView .inputview-sk {
+  background: transparent;
+}
+.inputview-ch {
+  color: #202124;
+}
+@media (prefers-color-scheme: dark) {
+  .inputview-ch, .inputview-digit-character.inputview-ch {
+    color: #e8eaed;
+  }
+}
+.inputview-candidate.inputview-candidate-default,
+.inputview-candidate.inputview-candidate-autocorrect {
+  color: #111111;
+}
+.inputview-candidate {
+  color: #555555;
+}
+@media (prefers-color-scheme: dark) {
+  .inputview-altdata-key,
+  .inputview-candidate.inputview-candidate-default,
+  .inputview-candidate.inputview-candidate-autocorrect {
+    color: #EEEEEE;
+  }
+  .inputview-candidate {
+    color: #AAAAAA;
+  }
+}
+.inputview-menu-list-name,
+.inputview-menu-list-indicator-name {
+  color: rgba(55, 71, 89, .6);
+}
+@media (prefers-color-scheme: dark) {
+  .inputview-menu-list-indicator-name,
+  .inputview-checked-menu-list .inputview-menu-list-name,
+  .inputview-menu-list-name {
+    color: #BDC1C6;
+  }
+}
+.inputview-menu-footer {
+  background: rgba(55, 71, 89, .08);
+}
