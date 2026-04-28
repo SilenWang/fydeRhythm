@@ -191,8 +191,9 @@ function registerInputviewApi() {
       conf.hotrodmode = false;
 
       if (!(window.innerHeight == 0 && window.innerWidth == window.screen.width)) {
-        //conf.features.push("floatingvirtualkeyboard-enabled");
+        conf.features.push("floatingvirtualkeyboard-enabled");
       }
+      window.floatingKeyboardEnabled = conf.features && conf.features.includes("floatingvirtualkeyboard-enabled");
       console.log(conf);
       callback(conf);
     });
@@ -388,7 +389,12 @@ window.onload = function() {
     }
 
     window.resizeTo(window.screen.width, 372);
-    window.moveTo(0, window.screen.height - 372);
+    if (window.floatingKeyboardEnabled) {
+      window.resizeTo(600, 400);
+      window.moveTo(window.screen.width - 650, window.screen.height - 450);
+    } else {
+      window.moveTo(0, window.screen.height - 372);
+    }
 
     chrome.runtime.sendMessage({name: "GetAsciiMode"}, function(resp) {
       var keyset = resp.asciiMode ? "pinyin-zh-CN.en.compact.qwerty" : "pinyin-zh-CN.compact.qwerty";

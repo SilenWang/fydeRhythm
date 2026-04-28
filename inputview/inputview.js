@@ -24943,6 +24943,11 @@ i18n.input.chrome.inputview.elements.content.FloatingView = function(
     opt_eventTarget) {
   goog.base(this, '', ElementType.FLOATING_VIEW, opt_eventTarget);
   this.pointerConfig.stopEventPropagation = false;
+  this.isDragging_ = false;
+  this.dragStartX_ = 0;
+  this.dragStartY_ = 0;
+  this.windowStartX_ = 0;
+  this.windowStartY_ = 0;
 };
 goog.inherits(i18n.input.chrome.inputview.elements.content.FloatingView,
     i18n.input.chrome.inputview.elements.Element);
@@ -24951,10 +24956,55 @@ FloatingView.prototype.createDom = function() {
   goog.base(this, 'createDom');
   var elem = this.getElement();
   goog.dom.classlist.add(elem, i18n.input.chrome.inputview.Css.FLOATING_COVER);
+  elem.style.cursor = 'move';
+  elem.style.userSelect = 'none';
+  elem.style.webkitUserSelect = 'none';
 };
 FloatingView.prototype.enterDocument = function() {
   goog.base(this, 'enterDocument');
   goog.style.setElementShown(this.getElement(), false);
+  var elem = this.getElement();
+  this.getHandler().listen(elem, goog.events.EventType.MOUSEDOWN, this.onDragStart_);
+  this.getHandler().listen(elem, goog.events.EventType.TOUCHSTART, this.onDragStart_);
+  this.getHandler().listen(document, goog.events.EventType.MOUSEMOVE, this.onDragMove_);
+  this.getHandler().listen(document, goog.events.EventType.TOUCHMOVE, this.onDragMove_);
+  this.getHandler().listen(document, goog.events.EventType.MOUSEUP, this.onDragEnd_);
+  this.getHandler().listen(document, goog.events.EventType.TOUCHEND, this.onDragEnd_);
+};
+FloatingView.prototype.onDragStart_ = function(e) {
+  if (e.type === 'touchstart') {
+    e.preventDefault();
+  }
+  this.isDragging_ = true;
+  this.dragStartX_ = e.clientX || e.touches[0].clientX;
+  this.dragStartY_ = e.clientY || e.touches[0].clientY;
+  this.windowStartX_ = window.screenX;
+  this.windowStartY_ = window.screenY;
+  var elem = this.getElement();
+  elem.style.cursor = 'grabbing';
+};
+FloatingView.prototype.onDragMove_ = function(e) {
+  if (!this.isDragging_) return;
+  if (e.type === 'touchmove') {
+    e.preventDefault();
+  }
+  var clientX = e.clientX || (e.touches && e.touches[0] && e.touches[0].clientX);
+  var clientY = e.clientY || (e.touches && e.touches[0] && e.touches[0].clientY);
+  if (clientX === undefined || clientY === undefined) return;
+  
+  var deltaX = clientX - this.dragStartX_;
+  var deltaY = clientY - this.dragStartY_;
+  var newX = this.windowStartX_ + deltaX;
+  var newY = this.windowStartY_ + deltaY;
+  newX = Math.max(0, Math.min(newX, window.screen.width - window.innerWidth));
+  newY = Math.max(0, Math.min(newY, window.screen.height - window.innerHeight));
+  window.moveTo(newX, newY);
+};
+FloatingView.prototype.onDragEnd_ = function(e) {
+  if (!this.isDragging_) return;
+  this.isDragging_ = false;
+  var elem = this.getElement();
+  elem.style.cursor = 'move';
 };
 FloatingView.prototype.resize = function(width, height) {
   goog.base(this, 'resize', width, height);
