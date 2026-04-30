@@ -1008,4 +1008,13 @@
   height: 17px;
   width: 16.5px;
 }
+.inputview-floating-toggle-button {
+  background: transparent url('images/floating_window_arrow_down.png') 0 0/17px 16.5px no-repeat;
+  height: 17px;
+  width: 16.5px;
+  cursor: pointer;
+}
+.inputview-floating-toggle-button.inputview-floating-toggle-on {
+  background: transparent url('images/floating_window_arrow_up.png') 0 0/17px 16.5px no-repeat;
+}
 

@@ -4250,7 +4250,8 @@ i18n.input.chrome.ElementType = {
   RESIZE: 62,
   GESTURE_PREVIEW_VIEW: 63,
   KEYSET_VIEW: 64,
-  HOTROD_SWITCHER_KEY: 65
+  HOTROD_SWITCHER_KEY: 65,
+  FLOATING_TOGGLE: 66
 };
 
 // i18n.input.chrome.FeatureName
@@ -17995,6 +17996,7 @@ i18n.input.chrome.inputview.Css = {
   DIGIT_CHARACTER: goog.getCssName('inputview-digit-character'),
   DOWN_KEY: goog.getCssName('inputview-down-key'),
   DRAG_BUTTON: goog.getCssName('inputview-drag-button'),
+  FLOATING_TOGGLE_BUTTON: goog.getCssName('inputview-floating-toggle-button'),
   DRAWING_CANVAS: goog.getCssName('inputview-drawing-canvas'),
   ELEMENT_HIGHLIGHT: goog.getCssName('inputview-element-highlight'),
   EMOJI: goog.getCssName('inputview-emoji'),
@@ -21227,6 +21229,51 @@ DragButton.prototype.resize = function(width, height) {
 };
 });  // goog.scope
 
+// i18n.input.chrome.inputview.elements.content.FloatingToggleButton
+goog.provide('i18n.input.chrome.inputview.elements.content.FloatingToggleButton');
+goog.scope(function() {
+var Css = i18n.input.chrome.inputview.Css;
+i18n.input.chrome.inputview.elements.content.FloatingToggleButton = function(id, type,
+    iconCssClass, opt_eventTarget) {
+  i18n.input.chrome.inputview.elements.content.FloatingToggleButton.base(this,
+      'constructor', id, type, opt_eventTarget);
+  this.iconCssClass_ = iconCssClass;
+};
+goog.inherits(i18n.input.chrome.inputview.elements.content.FloatingToggleButton,
+    i18n.input.chrome.inputview.elements.Element);
+var FloatingToggleButton = i18n.input.chrome.inputview.elements.content.FloatingToggleButton;
+FloatingToggleButton.prototype.iconCell_;
+FloatingToggleButton.prototype.createDom = function() {
+  FloatingToggleButton.base(this, 'createDom');
+  var elem = this.getElement();
+  var dom = goog.dom.getDomHelper();
+  goog.dom.classlist.addAll(elem, [Css.CANDIDATE_INTER_CONTAINER,
+    Css.TOOLBAR_BUTTON, Css.FLOAT_LEFT]);
+  this.iconCell_ = dom.createDom(goog.dom.TagName.DIV, Css.TABLE_CELL);
+  dom.appendChild(elem, this.iconCell_);
+  var iconElem = dom.createDom(goog.dom.TagName.DIV, Css.INLINE_DIV);
+  goog.dom.classlist.add(iconElem, this.iconCssClass_);
+  dom.appendChild(this.iconCell_, iconElem);
+  goog.a11y.aria.setState(elem, goog.a11y.aria.State.LABEL, 'Floating Keyboard');
+};
+FloatingToggleButton.prototype.enterDocument = function() {
+  FloatingToggleButton.base(this, 'enterDocument');
+  this.getHandler().listen(this.getElement(), goog.events.EventType.CLICK, this.onClick_);
+};
+FloatingToggleButton.prototype.onClick_ = function() {
+  var adapter = this.getAdapter();
+  if (adapter) {
+    var isEnabled = adapter.isFloatingVirtualKeyboardEnabled();
+    window.forceFloatingKeyboard = !isEnabled;
+    window.location.reload();
+  }
+};
+FloatingToggleButton.prototype.resize = function(width, height) {
+  goog.style.setSize(this.iconCell_, width, height);
+  FloatingToggleButton.base(this, 'resize', width, height);
+};
+});  // goog.scope
+
 // i18n.input.chrome.inputview.elements.content.ToolbarButton
 goog.provide('i18n.input.chrome.inputview.elements.content.ToolbarButton');
 goog.scope(function() {
@@ -21307,6 +21354,8 @@ i18n.input.chrome.inputview.elements.content.CandidateView = function(id,
   this.fvkButtons_ = [];
   this.fvkButtons_.push(new content.
       DragButton('', ElementType.DRAG, Css.DRAG_BUTTON, this));
+  this.fvkButtons_.push(new content.
+      FloatingToggleButton('', ElementType.FLOATING_TOGGLE, Css.FLOATING_TOGGLE_BUTTON, this));
   this.toolbarButtons_ = [];
   this.toolbarButtons_.push(new content.
       ToolbarButton('', ElementType.UNDO, Css.UNDO_ICON, '', this, true));
@@ -27780,11 +27829,11 @@ KeyboardContainer.prototype.createDom = function() {
   this.voiceView.setVisible(false);
   this.expandedCandidateView.render(this.wrapperDiv_);
   this.expandedCandidateView.setVisible(false);
+  this.candidateView.setFloatingVKButtonsVisible(true);
   if (this.adapter_.isFloatingVirtualKeyboardEnabled()) {
     inputview.setMode('FLOATING');
     this.floatingView = new content.FloatingView(this);
     this.floatingView.render();
-    this.candidateView.setFloatingVKButtonsVisible(true);
   }
   this.gestureCanvasView = new content.GestureCanvasView(this);
   this.gestureCanvasView.render(this.wrapperDiv_);
