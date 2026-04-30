@@ -48,11 +48,17 @@ export interface ImeSettings {
     skin?: string;
 }
 
-export const kDefaultSettings: ImeSettings = { schema: "aurora_pinyin", pageSize: 5, algebraList: [], horizontal: false, skin: "default" };
+export const kDefaultSettings: ImeSettings = { 
+    schema: "aurora_pinyin", 
+    pageSize: 5, 
+    algebraList: [], 
+    horizontal: false, 
+    skin: "default" 
+};
 
-export const kAvailableSkins = ["default", "dark", "pink", "blue"];
+export const kAvailableSkins: string[] = ["default", "dark", "pink", "blue"];
 
-export const kSkinNames: { [key: string]: string } = {
+export const kSkinNames: Record<string, string> = {
     "default": "默认",
     "dark": "深色",
     "pink": "粉色",
