@@ -13705,7 +13705,7 @@ Adapter.GoogleSites = {
   DOCS: 'https://docs.google.com/document/d',
   MAIL: 'https://mail.google.com'
 };
-Adapter.ENABLE_FLOATING_THRESHOLD_INCHES_ = 15;
+Adapter.ENABLE_FLOATING_THRESHOLD_INCHES_ = 10;
 Adapter.prototype.isA11yMode = false;
 Adapter.prototype.isHotrod = false;
 Adapter.prototype.isVoiceInputEnabled = true;
@@ -13842,10 +13842,10 @@ Adapter.prototype.isFloatingVirtualKeyboardEnabled = function() {
   }
   if (!this.readyState_.isReady(State.DISPLAY_SIZE_READY))
     console.error('Display size is not ready yet.');
-  if (this.displayInInches < Adapter.ENABLE_FLOATING_THRESHOLD_INCHES_) {
+  if (this.displayInInches < Adapter.ENABLE_FLOATING_THRESHOLD_INCHES_ && !window.forceFloatingKeyboard) {
     return false;
   }
-  return this.features.isEnabled(FeatureName.FLOATING_VIRTUAL_KEYBOARD);
+  return this.features.isEnabled(FeatureName.FLOATING_VIRTUAL_KEYBOARD) || window.forceFloatingKeyboard === true;
 };
 Adapter.prototype.onContextBlur_ = function() {
   this.contextType = '';

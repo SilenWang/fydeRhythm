@@ -190,10 +190,13 @@ function registerInputviewApi() {
       conf.a11ymode = false;
       conf.hotrodmode = false;
 
-      if (!(window.innerHeight == 0 && window.innerWidth == window.screen.width)) {
+      if (!(window.innerHeight == 0 && window.innerWidth == window.screen.width) || window.forceFloatingKeyboard) {
         conf.features.push("floatingvirtualkeyboard-enabled");
       }
       window.floatingKeyboardEnabled = conf.features && conf.features.includes("floatingvirtualkeyboard-enabled");
+      if (window.forceFloatingKeyboard) {
+        window.floatingKeyboardEnabled = true;
+      }
       console.log(conf);
       callback(conf);
     });
