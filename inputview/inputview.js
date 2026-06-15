@@ -13841,12 +13841,15 @@ Adapter.prototype.isFloatingVirtualKeyboardEnabled = function() {
   if (!inputview || !inputview.setMode) {
     return false;
   }
+  if (window.localStorage.getItem('fydeFloatingEnabled') === 'true') {
+    return true;
+  }
   if (!this.readyState_.isReady(State.DISPLAY_SIZE_READY))
     console.error('Display size is not ready yet.');
-  if (this.displayInInches < Adapter.ENABLE_FLOATING_THRESHOLD_INCHES_ && !window.forceFloatingKeyboard) {
+  if (this.displayInInches < Adapter.ENABLE_FLOATING_THRESHOLD_INCHES_) {
     return false;
   }
-  return this.features.isEnabled(FeatureName.FLOATING_VIRTUAL_KEYBOARD) || window.forceFloatingKeyboard === true;
+  return this.features.isEnabled(FeatureName.FLOATING_VIRTUAL_KEYBOARD);
 };
 Adapter.prototype.onContextBlur_ = function() {
   this.contextType = '';
@@ -21259,13 +21262,31 @@ FloatingToggleButton.prototype.createDom = function() {
 FloatingToggleButton.prototype.enterDocument = function() {
   FloatingToggleButton.base(this, 'enterDocument');
   this.getHandler().listen(this.getElement(), goog.events.EventType.CLICK, this.onClick_);
+  this.updateToggleState_();
 };
 FloatingToggleButton.prototype.onClick_ = function() {
   var adapter = this.getAdapter();
   if (adapter) {
     var isEnabled = adapter.isFloatingVirtualKeyboardEnabled();
-    window.forceFloatingKeyboard = !isEnabled;
-    window.location.reload();
+    window.localStorage.setItem('fydeFloatingEnabled', isEnabled ? 'false' : 'true');
+    if (window.controller && window.controller.resize) {
+      if (!isEnabled) {
+        window.resizeTo(600, 400);
+        window.moveTo(window.screen.width - 650, window.screen.height - 450);
+      } else {
+        window.resizeTo(window.screen.width, 372);
+        window.moveTo(0, window.screen.height - 372);
+      }
+      window.controller.resize(true);
+    }
+  }
+  this.updateToggleState_();
+};
+FloatingToggleButton.prototype.updateToggleState_ = function() {
+  var isEnabled = window.localStorage.getItem('fydeFloatingEnabled') === 'true';
+  var iconElem = this.iconCell_ && this.iconCell_.firstChild;
+  if (iconElem) {
+    goog.dom.classlist.enable(iconElem, goog.getCssName('inputview-floating-toggle-on'), isEnabled);
   }
 };
 FloatingToggleButton.prototype.resize = function(width, height) {
@@ -27830,10 +27851,10 @@ KeyboardContainer.prototype.createDom = function() {
   this.expandedCandidateView.render(this.wrapperDiv_);
   this.expandedCandidateView.setVisible(false);
   this.candidateView.setFloatingVKButtonsVisible(true);
+  this.floatingView = new content.FloatingView(this);
+  this.floatingView.render();
   if (this.adapter_.isFloatingVirtualKeyboardEnabled()) {
     inputview.setMode('FLOATING');
-    this.floatingView = new content.FloatingView(this);
-    this.floatingView.render();
   }
   this.gestureCanvasView = new content.GestureCanvasView(this);
   this.gestureCanvasView.render(this.wrapperDiv_);
@@ -30696,11 +30717,15 @@ Controller.prototype.resize = function(opt_preventResizeTo) {
     candidateViewHeight = SizeSpec.NON_A11Y_CANDIDATE_VIEW_HEIGHT;
   }
   var isFloatingMode = this.adapter_.isFloatingVirtualKeyboardEnabled();
-  width = isFloatingMode ?
-      Math.floor(screen.width * widthPercent) : screen.width;
-  widthPercent = isFloatingMode ? 1.0 : widthPercent;
-  if (isFloatingMode && window.innerHeight == 0) {
-    window.moveTo((screen.width - width) / 2, screen.height - height);
+  if (isFloatingMode) {
+    width = 600;
+    height = 400;
+    widthPercent = 1.0;
+    if (window.innerHeight == 0) {
+      window.moveTo(window.screen.width - 650, window.screen.height - 450);
+    }
+  } else {
+    width = screen.width;
   }
   if ((window.innerHeight != height || window.innerWidth != width) &&
       !opt_preventResizeTo) {

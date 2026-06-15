@@ -190,13 +190,11 @@ function registerInputviewApi() {
       conf.a11ymode = false;
       conf.hotrodmode = false;
 
-      if (!(window.innerHeight == 0 && window.innerWidth == window.screen.width) || window.forceFloatingKeyboard) {
+      var floatingEnabled = window.localStorage.getItem('fydeFloatingEnabled') === 'true';
+      if (!(window.innerHeight == 0 && window.innerWidth == window.screen.width) || floatingEnabled) {
         conf.features.push("floatingvirtualkeyboard-enabled");
       }
-      window.floatingKeyboardEnabled = conf.features && conf.features.includes("floatingvirtualkeyboard-enabled");
-      if (window.forceFloatingKeyboard) {
-        window.floatingKeyboardEnabled = true;
-      }
+      window.floatingKeyboardEnabled = conf.features && conf.features.includes("floatingvirtualkeyboard-enabled") || floatingEnabled;
       console.log(conf);
       callback(conf);
     });
@@ -391,11 +389,11 @@ window.onload = function() {
       });
     }
 
-    window.resizeTo(window.screen.width, 372);
-    if (window.floatingKeyboardEnabled) {
+    if (window.localStorage.getItem('fydeFloatingEnabled') === 'true') {
       window.resizeTo(600, 400);
       window.moveTo(window.screen.width - 650, window.screen.height - 450);
     } else {
+      window.resizeTo(window.screen.width, 372);
       window.moveTo(0, window.screen.height - 372);
     }
 
