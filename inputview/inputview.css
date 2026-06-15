@@ -458,6 +458,12 @@
   opacity: 0.5;
   z-index: 1;
 }
+.inputview-floating-cover {
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border: 2px solid #4285f4;
+  background-color: rgba(255, 255, 255, 0.95);
+}
 .inputview-track-cover {
   background-color: #dfe1e5;
   backface-visibility: hidden;
@@ -1001,5 +1007,14 @@
   background: transparent url('images/draggable_area.png') 0 0/17px 16.5px no-repeat;
   height: 17px;
   width: 16.5px;
+}
+.inputview-floating-toggle-button {
+  background: transparent url('images/floating_window_arrow_down.png') 0 0/17px 16.5px no-repeat;
+  height: 17px;
+  width: 16.5px;
+  cursor: pointer;
+}
+.inputview-floating-toggle-button.inputview-floating-toggle-on {
+  background: transparent url('images/floating_window_arrow_up.png') 0 0/17px 16.5px no-repeat;
 }
 
