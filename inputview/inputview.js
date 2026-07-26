@@ -29073,7 +29073,7 @@ goog.provide('i18n.input.chrome.inputview.SizeSpec');
 goog.scope(function() {
 var SizeSpec = i18n.input.chrome.inputview.SizeSpec;
 SizeSpec.A11Y_HEIGHT = 280;
-SizeSpec.NON_A11Y_HEIGHT = 372;
+SizeSpec.NON_A11Y_HEIGHT = 280;
 SizeSpec.A11Y_CANDIDATE_VIEW_HEIGHT = 30;
 SizeSpec.NON_A11Y_CANDIDATE_VIEW_HEIGHT = 45;
 SizeSpec.A11Y_WIDTH_PERCENT = {

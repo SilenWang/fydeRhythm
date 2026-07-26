@@ -30,7 +30,7 @@
   overflow: hidden;
 }
 .inputview-sk {
-  margin: 5px;
+  margin: 3px;
   position: relative;
   background: #ffffff;
   border-radius: 5px;
@@ -70,7 +70,7 @@
 }
 .inputview-ch {
   color: #202124;
-  font-size: 22px;
+  font-size: 18px;
 }
 .inputview-digit-character.inputview-ch {
   font-size: 20px;
@@ -1001,5 +1001,10 @@
   background: transparent url('images/draggable_area.png') 0 0/17px 16.5px no-repeat;
   height: 17px;
   width: 16.5px;
+}
+
+.inputview-gap-key {
+  visibility: hidden;
+  pointer-events: none;
 }
 
