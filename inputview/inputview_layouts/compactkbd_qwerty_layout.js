@@ -11,8 +11,8 @@
 // you may not use this file except in compliance with the License.
 // Licensed under the Apache License, Version 2.0 (the "License");
 //
-goog.require('i18n.input.chrome.inputview.layouts.CompactSpaceRow');
-goog.require('i18n.input.chrome.inputview.layouts.RowsOfCompact');
+goog.require('i18n.input.chrome.inputview.layouts.CompactSpaceRowSplit');
+goog.require('i18n.input.chrome.inputview.layouts.RowsOfCompactSplit');
 goog.require('i18n.input.chrome.inputview.layouts.util');
 
 goog.scope(function() {
@@ -22,8 +22,8 @@ var util = layouts.util;
 (function() {
   layouts.util.setPrefix('compactkbd-k-');
 
-  var topThreeRows = layouts.RowsOfCompact.create();
-  var spaceRow = layouts.CompactSpaceRow.create(false);
+  var topThreeRows = layouts.RowsOfCompactSplit.create();
+  var spaceRow = layouts.CompactSpaceRowSplit.create();
 
   // Keyboard view.
   var keyboardView = util.createLayoutView({
